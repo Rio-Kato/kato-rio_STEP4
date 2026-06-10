@@ -14,14 +14,13 @@
     <?php
     if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $username  = $_POST["username"]  ?? '';
-        $age = $_POST["age"] ?? '';
-        $phone  = $_POST["phone"]  ?? '';
-        $email    = $_POST["email"]    ?? '';
-        $address    = $_POST["address"]    ?? '';
-        $question      = $_POST["question"]      ?? '';
+        $age       = $_POST["age"]       ?? '';
+        $phone     = $_POST["phone"]     ?? '';
+        $email     = $_POST["email"]     ?? '';
+        $address   = $_POST["address"]   ?? '';
+        $question  = $_POST["question"]  ?? '';
         $gender    = $_POST["gender"]    ?? '';
 
-        // --- エラーチェック ---
         if (!preg_match("/^[ぁ-んァ-ヶー一-龠a-zA-Z\s]+$/u", $username)) {
             echo "<div class='error-message'>名前は日本語または英字のみで入力してください。</div>";
         }
@@ -46,9 +45,21 @@
             echo "<div class='confirmation-item'><label>質問</label><p>" . nl2br(htmlspecialchars($question, ENT_QUOTES, 'UTF-8')) . "</p></div>";
             echo "<div class='confirmation-item'><label>性別</label><p>" . htmlspecialchars($gender, ENT_QUOTES, 'UTF-8') . "</p></div>";
 
+            echo "<form action='complete.php' method='post'>";
+
+            echo "<input type='hidden' name='username' value='" . htmlspecialchars($username, ENT_QUOTES, 'UTF-8') . "'>";
+            echo "<input type='hidden' name='age' value='" . htmlspecialchars($age, ENT_QUOTES, 'UTF-8') . "'>";
+            echo "<input type='hidden' name='phone' value='" . htmlspecialchars($phone, ENT_QUOTES, 'UTF-8') . "'>";
+            echo "<input type='hidden' name='email' value='" . htmlspecialchars($email, ENT_QUOTES, 'UTF-8') . "'>";
+            echo "<input type='hidden' name='address' value='" . htmlspecialchars($address, ENT_QUOTES, 'UTF-8') . "'>";
+            echo "<input type='hidden' name='question' value='" . htmlspecialchars($question, ENT_QUOTES, 'UTF-8') . "'>";
+            echo "<input type='hidden' name='gender' value='" . htmlspecialchars($gender, ENT_QUOTES, 'UTF-8') . "'>";
+
             echo "<div class='button-group'>";
             echo "<button type='submit' class='button submit-button'>確定して送信する</button>";
             echo "</div>";
+
+            echo "</form>";
         }
 
     } else {
@@ -60,5 +71,6 @@
         <a href="form.php" class="button back-button">入力画面に戻る</a>
     </div>
 
-  </div> </body>
+  </div>
+</body>
 </html>
